@@ -27,7 +27,7 @@ HOUR_COLUMN = len(FIELDS)
 #%% Read training data
 
 TrainData = pd.read_csv(
-    PROJECT_FOLDER / "ProjectTrainingData_Dev.csv",
+    PROJECT_FOLDER / "ProjectTrainingData.csv",
     usecols=["click", "hour"] + FIELDS,
     dtype={
         "click": "int8", "hour": "int32",
@@ -164,7 +164,7 @@ del TestData
 Predictions = ClickNN.predict(TestX, batch_size=Batch_Size).reshape(-1)
 del TestX
 
-#%% Submission section from your script (left commented out)
+#%% Test section - Output
 
 Submission = pd.read_csv(PROJECT_FOLDER / "ProjectSubmission-TeamX.csv")
 if len(Submission) != len(Predictions) or "P(click)" not in Submission:
